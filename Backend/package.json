@@ -1,5 +1,5 @@
 {
-  "name": "pastel-do-gloria-backend",
+  "name": "Backend-server.js",
   "version": "1.0.0",
   "description": "Backend API para Pastel do Glória (Porto Alegre)",
   "main": "server.js",

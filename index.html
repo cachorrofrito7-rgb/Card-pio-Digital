@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pastel do Glória | Cardápio Digital</title>
+  <title>Sua Loja Aqui | Cardápio Digital</title>
   <style>
     :root {
       --primary: #d9381e;
@@ -260,8 +260,8 @@
 
     <div class="store-footer" id="loja-rodape">
       <strong>Cardápio Digital Oficial</strong><br>
-      <strong>Pastel do Glória</strong><br>
-      R. Manduca Nunes, 160 - Glória, Porto Alegre - RS<br>
+      <strong>Sua Loja Aqui</strong><br>
+      R. Seu endereço aqui, 160 - seu bairro, seu estado,<br>
       <strong>Desenvolvido por @Hokage</strong><br>
       <strong>Deus seja Louvado!</strong>
     </div>
@@ -287,18 +287,18 @@
   <script>
     const LOJA = {
       apiUrl: "https://www-pasteldogloria.onrender.com",
-      nome: "Pastel do Glória",
+      nome: "Cardapio Digital  ",
       logoArquivo: "loja-logo.jpg",
-      badge: "⭐ Pastel do Glória • Delivery",
+      badge: "⭐ Cardapio Digital • Delivery",
       slogan: "Pastéis tradicionais, especiais, doces e bebidas geladas!",
-      whatsapp: "5553991312445",
-      enderecoCurto: "📍 R. Manduca Nunes, 160 - Glória, POA",
-      enderecoCompleto: "R. Manduca Nunes, 160 - Glória, Porto Alegre - RS",
+      whatsapp: "99999999999",
+      enderecoCurto: "📍 R. Seu Endereço, N° - Seu Bairro, UF",
+      enderecoCompleto: "R. Seu Endereço, N° - Seu Bairro, UF",
       horario: "🕒 Ter a Dom: 18h às 23:30",
       tempoEntrega: "de 45 minutos a 70 minutos",
       raioMaximoKm: 10,
       agenda: {
-        0: { abre: 18 * 60, fecha: 23 * 60 + 30 },
+        0: null,
         1: { abre: 18 * 60, fecha: 23 * 60 + 30 },
         2: null,
         3: { abre: 18 * 60, fecha: 23 * 60 + 30 },
@@ -311,9 +311,9 @@
     const STORAGE_PEDIDO_KEY = "pastel_do_gloria_rascunho_pedido_v1";
 
     const categorias = [
-      { chave: "combos",   titulo: "🍱 Combos",          emoji: "🍱" },
-      { chave: "salgados", titulo: "🥟 Pastéis Salgados", emoji: "🥟" },
-      { chave: "doces",    titulo: "🍫 Pastéis Doces",    emoji: "🍫" },
+      { chave: "combos",   titulo: "🍱 Combos e Lanches",          emoji: "🍱" },
+      { chave: "salgados", titulo: "🥟 Salgados", emoji: "🥟" },
+      { chave: "doces",    titulo: "🍫 Doces",    emoji: "🍫" },
       { chave: "bebidas",  titulo: "🥤 Bebidas",         emoji: "🥤" }
     ];
 

@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hokage Menu • Demonstração Interativa para Lojistas</title>
+  <style>
+    :root {
+      --primary: #c83b22;
+      --primary-dark: #9f2d19;
+      --accent: #f4b942;
+      --header-bg: linear-gradient(145deg, #21140e 0%, #452316 58%, #2d170f 100%);
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --text: #211d1a;
+      --muted: #77716b;
+      --whatsapp: #19b968;
+      --open: #22c55e;
+      --closed: #ef4444;
+      --line: #ebe6df;
+      --shadow-soft: 0 8px 24px rgba(42, 28, 18, .06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 112px; overflow-x: hidden; }
+
+    /* ================= BARRA DE DEMONSTRAÇÃO SAAS ================= */
+    .demo-bar {
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 90;
+    }
+    .demo-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: 0.03em;
+    }
+    .nicho-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nicho-btn {
+      background: rgba(255,255,255,0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .nicho-btn:hover { background: rgba(255,255,255,0.16); }
+    .nicho-btn.active {
+      background: #fbbf24;
+      color: #111827;
+      border-color: #fbbf24;
+    }
+    .btn-contratar-topo {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(25, 185, 104, 0.3);
+    }
+
+    /* ================= HERO VITRINE COMERCIAL ================= */
+    .sales-banner {
+      background: #18181b;
+      color: #fff;
+      padding: 20px 16px;
+      border-bottom: 1px solid #27272a;
+    }
+    .sales-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .sales-banner-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .sales-copy h2 {
+      font-size: clamp(18px, 3.5vw, 23px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .sales-copy h2 span { color: #fbbf24; }
+    .sales-copy p {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-top: 6px;
+      line-height: 1.45;
+      max-width: 560px;
+    }
+    .sales-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sales-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e4e4e7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .sales-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-cta-principal {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+    }
+    .btn-cta-secundario {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    /* ================= HEADER DA LOJA DEMONSTRATIVA ================= */
+    header {
+      position: relative;
+      padding: 26px 16px 24px;
+      text-align: center;
+      color: #fff;
+      background: var(--header-bg);
+      box-shadow: 0 8px 28px rgba(30, 17, 10, .18);
+      transition: background 0.3s ease;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.26);
+      letter-spacing: .06em;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .status-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(0, 0, 0, 0.35); color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .status-pill.aberta { background: rgba(34, 197, 94, 0.22); border-color: rgba(74, 222, 128, 0.55); color: #bbf7d0; }
+    .status-pill.fechada { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .status-pill.aberta .status-dot { background: var(--open); }
+    .status-pill.fechada .status-dot { background: var(--closed); }
+
+    .header-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .loja-logo-emoji {
+      width: 104px; height: 104px; border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 3px solid rgba(255,255,255,0.85);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.32);
+    }
+    header h1 { font-size: clamp(25px, 5vw, 32px); font-weight: 800; letter-spacing: -.04em; }
+    header p { font-size: 14px; color: rgba(255,255,255,0.88); margin-top: 4px; }
+    .info-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; max-width: 680px; margin: 16px auto 0; }
+    .pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 12px; font-size: 12px; }
+
+    /* ================= CONTAINER E ABAS ================= */
+    .container { max-width: 900px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .tabs-bar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; overflow-x: auto; flex-wrap: nowrap;
+      gap: 8px; margin: 16px -2px 18px; padding: 8px 2px 10px;
+      background: rgba(245,243,239,.94); backdrop-filter: blur(14px);
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; min-height: 44px; padding: 0 16px;
+      border: 1px solid #e8e1d8; border-radius: 999px;
+      background: #fff; color: #625950; font-size: 13px; font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 7px rgba(40,25,14,.035);
+      transition: .18s ease;
+    }
+    .tab-btn.active {
+      color: #fff; border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: 0 6px 16px rgba(0,0,0,.16);
+    }
+    .tab-cart-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 21px; height: 21px; padding: 0 5px;
+      border-radius: 999px; background: rgba(255,255,255,.22); font-size: 11px;
+    }
+
+    .section-title {
+      font-size: 19px; font-weight: 800; letter-spacing: -.025em; margin: 8px 0 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .section-count { background: #eee8df; border-radius: 999px; padding: 5px 10px; color: #76695e; font-size: 12px; font-weight: 700; }
+
+    /* ================= CARDS DE PRODUTOS ================= */
+    #menu-container { min-height: 160px; }
+    @media (min-width: 760px) {
+      #menu-container { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 14px; align-items: start; }
+      #menu-container > .section-title { grid-column: 1 / -1; }
+    }
+    .item-card {
+      position: relative; min-height: 112px; padding: 12px; margin-bottom: 10px;
+      border: 1px solid var(--line); border-radius: 17px;
+      box-shadow: var(--shadow-soft); background: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .item-card:hover { border-color: var(--primary); box-shadow: 0 10px 26px rgba(0,0,0,.08); transform: translateY(-1px); }
+    .item-thumb { width: 96px; height: 96px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: #f4ede4; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-info h3 { font-size: 15px; font-weight: 800; line-height: 1.28; color: #2a211c; margin-bottom: 4px; }
+    .item-info p { color: #81776f; font-size: 12px; line-height: 1.45; margin-bottom: 6px; }
+    .price-line { color: var(--primary); font-size: 13px; font-weight: 800; }
+    .card-badge-qtd { background: #2c211b; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+
+    /* ================= MODAL DE PERSONALIZAÇÃO ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
+      display: none; align-items: flex-end; justify-content: center; z-index: 200;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
+    .modal-backdrop.aberto { display: flex; }
+    .modal-sheet {
+      background: #fff; width: 100%; max-width: 540px; height: 90vh; max-height: 90vh;
+      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
+    }
+    @media (min-width: 640px) { .modal-sheet { height: auto; max-height: 88vh; border-radius: 18px; } }
+    .modal-hero-wrap { position: relative; background: #111827; flex-shrink: 0; }
+    .modal-hero-img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .btn-fechar-modal {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(255,255,255,0.92); color: #111827; border: none;
+      width: 34px; height: 34px; border-radius: 999px; font-size: 16px; font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-topo-info { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .modal-topo-info h2 { font-size: 18px; font-weight: 800; }
+    .modal-topo-info p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .modal-preco-base { font-size: 15px; font-weight: 800; color: var(--primary); margin-top: 6px; }
+    .modal-body { overflow-y: auto; flex: 1; padding-bottom: 12px; }
+    .grupo-secao { border-bottom: 1px solid var(--line); padding: 14px 16px; }
+    .grupo-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .grupo-cab strong { font-size: 15px; font-weight: 800; display: block; }
+    .grupo-cab small { font-size: 12px; color: var(--muted); display: block; }
+    .grupo-badges { display: flex; align-items: center; gap: 6px; }
+    .badge-contador { background: #e5e7eb; color: #374151; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .badge-contador.completo { background: #dcfce7; color: #166534; }
+    .badge-obrigatorio { background: #4b5563; color: #fff; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+
+    .linha-escolha { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+    .linha-escolha:first-of-type { border-top: none; }
+    .esq-escolha { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
+    .thumb-escolha { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .texto-escolha strong { display: block; font-size: 13px; font-weight: 700; }
+    .texto-escolha span { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .radio-circulo {
+      width: 20px; height: 20px; border-radius: 999px; border: 2px solid #9ca3af;
+      display: inline-flex; align-items: center; justify-content: center; background: #fff; cursor: pointer;
+    }
+    .radio-circulo.marcado { border-color: var(--primary); background: var(--primary); }
+    .radio-circulo.marcado::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #fff; }
+
+    .qty-control { display: flex; align-items: center; gap: 5px; background: #f3f4f6; padding: 3px 6px; border-radius: 8px; }
+    .qty-btn { width: 28px; height: 28px; border: none; border-radius: 6px; background: var(--primary); color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .qty-btn.minus { background: #9ca3af; }
+    .qty-btn:disabled { background: #d1d5db; cursor: not-allowed; }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
+
+    .obs-item-box { padding: 14px 16px; }
+    .obs-item-topo { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .obs-item-input { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px; font-size: 13px; min-height: 60px; }
+
+    .modal-footer { padding: 12px 14px; border-top: 1px solid #e5e7eb; background: #fff; display: flex; align-items: center; gap: 10px; }
+    .qtd-modal-box { display: flex; align-items: center; gap: 10px; border: 1px solid #d1d5db; border-radius: 10px; padding: 6px 10px; }
+    .qtd-modal-box button { background: none; border: none; font-size: 18px; font-weight: 800; color: var(--primary); width: 24px; height: 24px; cursor: pointer; }
+    .btn-adicionar-modal {
+      flex: 1; background: var(--primary); color: #fff; border: none; padding: 12px 14px;
+      border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .btn-adicionar-modal.bloqueado { background: #9ca3af; }
+
+    /* ================= CARRINHO E CHECKOUT ================= */
+    .checkout-box, .carrinho-box {
+      border: 1px solid var(--line); border-radius: 19px; padding: 18px;
+      background: #fff; box-shadow: var(--shadow-soft); max-width: 760px; margin: 16px auto;
+    }
+    .pedido-bloco { border: 1px solid #eee7df; border-radius: 13px; background: #fdfbf9; padding: 12px; margin-bottom: 10px; }
+    .pedido-bloco-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 800; }
+    .pedido-detalhes { padding-left: 14px; margin-top: 4px; font-size: 12px; color: #374151; }
+    .pedido-detalhes div { display: flex; justify-content: space-between; margin-top: 2px; }
+    .btn-remover-bloco { background: #fff0ed; border: none; color: #dc2626; border-radius: 7px; padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .checkout-box label { display: block; color: #554a42; font-size: 12px; font-weight: 800; margin: 14px 0 6px; }
+    .checkout-box input, .checkout-box select {
+      width: 100%; min-height: 46px; border: 1px solid #e5ded5; border-radius: 11px;
+      padding: 11px 13px; background: #fdfcfb; font-size: 14px;
+    }
+    .btn-frete { margin-top: 8px; background: #2b211b; color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .frete-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #16a34a; }
+
+    /* ================= SEÇÃO COMERCIAL PARA LOJISTAS ================= */
+    .vitrine-comercial {
+      max-width: 900px;
+      margin: 28px auto 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .vitrine-header { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+    .vitrine-eyebrow {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .vitrine-header h2 { font-size: 22px; font-weight: 800; color: #111827; }
+    .vitrine-header p { font-size: 14px; color: #6b7280; margin-top: 6px; }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 680px) {
+      .beneficios-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .beneficio-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .beneficio-icon { font-size: 24px; margin-bottom: 8px; }
+    .beneficio-card h3 { font-size: 15px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .beneficio-card p { font-size: 12.5px; color: #4b5563; line-height: 1.45; }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .planos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .plano-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plano-card.destaque {
+      border-color: #16a34a;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+      position: relative;
+    }
+    .plano-tag {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .plano-card h4 { font-size: 17px; font-weight: 800; color: #111827; }
+    .plano-preco { font-size: 26px; font-weight: 900; color: #111827; margin: 8px 0; }
+    .plano-preco small { font-size: 13px; font-weight: 600; color: #6b7280; }
+    .plano-lista { list-style: none; margin: 12px 0 18px; font-size: 13px; color: #374151; }
+    .plano-lista li { margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .btn-plano {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #111827;
+      color: #fff;
+    }
+    .plano-card.destaque .btn-plano { background: #16a34a; }
+
+    .store-footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; line-height: 1.6; }
+
+    /* ================= BARRA INFERIOR FIXA ================= */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      padding: 12px max(16px, calc((100vw - 870px)/2));
+      background: rgba(255,255,255,.96); backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(230,222,213,.9);
+      box-shadow: 0 -8px 26px rgba(35,24,17,.08);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 100;
+    }
+    .total-box span { display: block; font-size: 12px; color: var(--muted); }
+    .total-box strong { color: var(--primary); font-size: 20px; font-weight: 900; }
+    .bottom-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-limpar-pedido { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-whats { background: var(--whatsapp); color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-whats:disabled { background: #9ca3af; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA INTERATIVA DE DEMONSTRAÇÃO PARA O LOJISTA -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-tag">⚡ VITRINE INTERATIVA • TESTE O MODELO DA SUA LOJA:</div>
+      <div class="nicho-switcher">
+        <button type="button" class="nicho-btn active" onclick="trocarNichoDemo('pastelaria', this)">🥟 Pastelaria</button>
+        <button type="button" class="nicho-btn" onclick="trocarNichoDemo('hamburgueria', this)">🍔 Hamburgueria</button>
+        <button type="button" class="nicho-btn" onclick="trocarNichoDemo('pizzaria', this)">🍕 Pizzaria</button>
+        <button type="button" class="nicho-btn" onclick="trocarNichoDemo('acai', this)">🍨 Açaí & Sorvetes</button>
+      </div>
+      <a href="#planos-lojista" class="btn-contratar-topo">🚀 Quero na minha loja</a>
+    </div>
+  </div>
+
+  <!-- BANNER DE VENDA B2B -->
+  <section class="sales-banner">
+    <div class="sales-banner-inner">
+      <div class="sales-copy">
+        <h2>Pare de pagar <span>até 27% de comissão</span> por pedido nos aplicativos.</h2>
+        <p>Tenha seu próprio Cardápio Digital com cálculo automático de entrega por KM, adicionais personalizados e pedido pronto direto no seu WhatsApp.</p>
+        <div class="sales-badges">
+          <span class="sales-chip">✅ Zero comissão por venda</span>
+          <span class="sales-chip">📍 Frete automático por KM</span>
+          <span class="sales-chip">🖨️ Painel Admin + Impressão 58mm</span>
+          <span class="sales-chip">🎨 Sua logo e suas cores</span>
+        </div>
+      </div>
+      <div class="sales-cta-group">
+        <a id="cta-whats-hero" href="#" target="_blank" class="btn-cta-principal">💬 Falar no WhatsApp</a>
+        <a href="#planos-lojista" class="btn-cta-secundario">Ver planos e recursos ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CABEÇALHO DA LOJA SIMULADA -->
+  <header>
+    <div class="badge-top" id="loja-badge">⭐ Demonstração ao Vivo • Delivery</div>
+    <div class="status-wrap">
+      <div class="status-pill aberta" id="status-loja">
+        <span class="status-dot"></span>
+        <span id="status-loja-texto">Loja aberta agora • Modo Demonstração</span>
+      </div>
+    </div>
+    <div class="header-brand">
+      <div id="loja-logo-emoji" class="loja-logo-emoji">🥟</div>
+      <div>
+        <h1 id="loja-nome">Pastelaria Modelo</h1>
+        <p id="loja-slogan">Pastéis crocantes, recheados na hora e bebidas geladas!</p>
+      </div>
+    </div>
+    <div class="info-pills">
+      <span class="pill" id="loja-endereco">📍 Seu Endereço Aqui • Bairro, Cidade</span>
+      <span class="pill" id="loja-horario">🕒 Ter a Dom: 18h às 23:30h</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs-bar" id="tabs-bar"></div>
+    <div id="menu-container"></div>
+    <div id="carrinho-container"></div>
+
+    <div class="checkout-box" id="checkout-panel">
+      <div class="section-title" style="margin-top: 0;">🛵 Simulação de Checkout do Cliente</div>
+
+      <label for="cliente-nome">Nome do Cliente</label>
+      <input type="text" id="cliente-nome" placeholder="Ex: Carlos Silva" value="Cliente Teste">
+
+      <label for="cliente-telefone">WhatsApp do Cliente</label>
+      <input type="tel" id="cliente-telefone" placeholder="Ex: 51 99999-9999" value="(51) 99999-9999">
+
+      <label for="tipo-entrega">Modalidade</label>
+      <select id="tipo-entrega" onchange="aoMudarTipoEntrega()">
+        <option value="Entrega (Delivery)">Entrega (Delivery)</option>
+        <option value="Retirada no Local" id="opcao-retirada">Retirada no Balcão</option>
+      </select>
+
+      <div id="box-endereco">
+        <label for="cliente-endereco">Endereço de entrega (teste o cálculo automático)</label>
+        <input type="text" id="cliente-endereco" placeholder="Digite qualquer rua e bairro para testar..." value="Av. Bento Gonçalves, 1500 - Partenon" oninput="invalidarFreteAoEditarEndereco()">
+        <button type="button" class="btn-frete" onclick="calcularEntregaAutomatica()">Simular Cálculo de Frete</button>
+        <div id="frete-resultado" class="frete-status">Distância simulada: 3,2 km • Taxa de entrega: R$ 7,00</div>
+      </div>
+
+      <label for="forma-pagamento">Forma de Pagamento</label>
+      <select id="forma-pagamento">
+        <option value="Pix">Pix</option>
+        <option value="Cartão de Crédito">Cartão de Crédito</option>
+        <option value="Cartão de Débito">Cartão de Débito</option>
+        <option value="Dinheiro">Dinheiro</option>
+      </select>
+
+      <label for="cliente-obs">Observações do Pedido (opcional)</label>
+      <input type="text" id="cliente-obs" placeholder="Ex: Mandar guardanapos e sachês...">
+    </div>
+
+    <!-- SEÇÃO COMERCIAL PARA CONVERTER O LOJISTA -->
+    <section class="vitrine-comercial" id="planos-lojista">
+      <div class="vitrine-header">
+        <span class="vitrine-eyebrow">Sistema Completo para Delivery</span>
+        <h2>Tudo o que sua loja precisa para vender mais no WhatsApp</h2>
+        <p>Você recebe o link personalizado pronto para colocar na bio do Instagram, Google e status do WhatsApp.</p>
+      </div>
+
+      <div class="beneficios-grid">
+        <div class="beneficio-card">
+          <div class="beneficio-icon">📲</div>
+          <h3>Pedido Estruturado</h3>
+          <p>O cliente monta o lanche, escolhe tamanhos, adicionais e bebidas. O pedido chega mastigado no seu WhatsApp.</p>
+        </div>
+        <div class="beneficio-card">
+          <div class="beneficio-icon">🛵</div>
+          <h3>Frete por KM Automático</h3>
+          <p>Chega de perder tempo calculando entrega no mapa. O sistema calcula a distância e soma a taxa automaticamente.</p>
+        </div>
+        <div class="beneficio-card">
+          <div class="beneficio-icon">⚙️</div>
+          <h3>Painel Administrativo</h3>
+          <p>Altere preços, pause itens em falta, mude o valor do KM e imprima comandas térmicas 58mm pelo celular ou PC.</p>
+        </div>
+      </div>
+
+      <div class="planos-grid">
+        <div class="plano-card">
+          <div>
+            <h4>Cardápio Digital Essencial</h4>
+            <div class="plano-preco">R$ 79<small>/mês</small></div>
+            <ul class="plano-lista">
+              <li>✔️ Cardápio personalizado com sua marca e cores</li>
+              <li>✔️ Adicionais, tamanhos e observações por item</li>
+              <li>✔️ Envio direto para o WhatsApp da loja</li>
+              <li>✔️ Cadastro inicial de todo o seu cardápio incluso</li>
+            </ul>
+          </div>
+          <a href="#" onclick="abrirWhatsComercial('Plano Essencial (R$ 79/mês)'); return false;" class="btn-plano">Contratar Essencial</a>
+        </div>
+
+        <div class="plano-card destaque">
+          <span class="plano-tag">MAIS ESCOLHIDO</span>
+          <div>
+            <h4>Sistema Completo + Painel Admin</h4>
+            <div class="plano-preco">R$ 119<small>/mês</small></div>
+            <ul class="plano-lista">
+              <li>✔️ <strong>Tudo do plano Essencial</strong></li>
+              <li>✔️ Cálculo automático de frete por KM e raio</li>
+              <li>✔️ Painel Admin (preços, horários, pausar itens)</li>
+              <li>✔️ Gestão de pedidos + Impressão térmica 58mm</li>
+            </ul>
+          </div>
+          <a href="#" onclick="abrirWhatsComercial('Sistema Completo + Painel Admin (R$ 119/mês)'); return false;" class="btn-plano">Quero o Sistema Completo</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="store-footer" id="loja-rodape">
+      <strong>Hokage Menu • Soluções Digitais para Delivery</strong><br>
+      Desenvolvido sob medida para o seu negócio<br>
+      Contato Comercial: (21) 98460-5222
+    </div>
+  </div>
+
+  <!-- MODAL DE ITEM -->
+  <div class="modal-backdrop" id="modal-item" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-hero-wrap">
+        <img id="modal-hero-img" class="modal-hero-img" src="" alt="">
+        <button type="button" class="btn-fechar-modal" onclick="fecharModalItem()">✕</button>
+      </div>
+      <div class="modal-topo-info">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-desc"></p>
+        <div class="modal-preco-base" id="modal-preco-base"></div>
+      </div>
+      <div class="modal-body" id="modal-corpo"></div>
+      <div class="modal-footer">
+        <div class="qtd-modal-box">
+          <button type="button" onclick="alterarQtdModal(-1)">-</button>
+          <span id="modal-qtd-val">1</span>
+          <button type="button" onclick="alterarQtdModal(1)">+</button>
+        </div>
+        <button type="button" class="btn-adicionar-modal" id="btn-confirmar-modal" onclick="confirmarModalItem()">
+          <span>Adicionar</span>
+          <span id="modal-total-btn">R$ 0,00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA INFERIOR DO CARRINHO -->
+  <div class="bottom-bar" id="bottom-bar">
+    <div class="total-box">
+      <span id="resumo-frete-bar">Simule adicionando itens ao carrinho</span>
+      <strong id="total-valor">R$ 0,00</strong>
+    </div>
+    <div class="bottom-actions">
+      <button type="button" class="btn-limpar-pedido" id="btn-limpar-pedido" onclick="limparCarrinhoCompleto()" style="display: none;">
+        Limpar
+      </button>
+      <button class="btn-whats" id="btn-enviar" onclick="testarEnvioWhatsApp()" style="display: none;" disabled>
+        Testar Pedido no WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // SEU CONTATO COMERCIAL PARA FECHAR VENDAS
+    const VENDEDOR = {
+      whatsapp: "5521984605222",
+      nomeMarca: "Hokage Menu"
+    };
+
+    // PRESETS DE NICHOS PARA DEMONSTRAÇÃO AO VIVO
+    const NICHOS = {
+      pastelaria: {
+        nome: "Pastelaria Modelo",
+        emoji: "🥟",
+        primary: "#c83b22",
+        headerBg: "linear-gradient(145deg, #21140e 0%, #452316 58%, #2d170f 100%)",
+        badge: "⭐ Demonstração • Pastelaria",
+        slogan: "Pastéis crocantes, recheados na hora e bebidas geladas!",
+        categorias: [
+          { chave: "combos", titulo: "🍱 Combos", emoji: "🍱" },
+          { chave: "salgados", titulo: "🥟 Pastéis Salgados", emoji: "🥟" },
+          { chave: "doces", titulo: "🍫 Pastéis Doces", emoji: "🍫" },
+          { chave: "bebidas", titulo: "🥤 Bebidas", emoji: "🥤" }
+        ],
+        categoriaInicial: "salgados",
+        produtos: [
+          { id: "p1", nome: "Combo Família (4 Pastéis + Refri 2L)", categoria: "combos", descricao: "4 pastéis médios à sua escolha + refrigerante 2L.", precoUnico: 79 },
+          { id: "p2", nome: "Carne de Panela com Mussarela", categoria: "salgados", descricao: "Carne desfiada temperada com mussarela derretida.", tamanhos: { medio: 22, big: 30 } },
+          { id: "p3", nome: "Frango com Catupiry Original", categoria: "salgados", descricao: "Peito de frango desfiado com autêntico Catupiry.", tamanhos: { medio: 23, big: 29 } },
+          { id: "p4", nome: "Camarão Especial com Queijo", categoria: "salgados", descricao: "Camarão refogado ao alho e óleo com mussarela.", tamanhos: { medio: 31, big: 38 } },
+          { id: "p5", nome: "Nutella com Morango", categoria: "doces", descricao: "Creme de avelã Nutella com morangos frescos.", tamanhos: { pequeno: 22, medio: 29, big: 38 } },
+          { id: "p6", nome: "Coca-Cola 2L", categoria: "bebidas", descricao: "Garrafa 2 litros bem gelada.", precoUnico: 14 }
+        ],
+        adicionais: [
+          { id: "a1", nome: "Catupiry Extra", tipo: "salgado", preco: 5 },
+          { id: "a2", nome: "Bacon Crocante", tipo: "salgado", preco: 6 },
+          { id: "a3", nome: "Cheddar Cremoso", tipo: "salgado", preco: 5 },
+          { id: "a4", nome: "Leite Ninho", tipo: "doce", preco: 5 }
+        ]
+      },
+      hamburgueria: {
+        nome: "Brutus Smash Burger",
+        emoji: "🍔",
+        primary: "#d97706",
+        headerBg: "linear-gradient(145deg, #18181b 0%, #27272a 60%, #111827 100%)",
+        badge: "🔥 Demonstração • Hamburgueria",
+        slogan: "Smash burgers artesanais na brasa, batata rústica e combos!",
+        categorias: [
+          { chave: "combos", titulo: "🍟 Combos", emoji: "🍟" },
+          { chave: "salgados", titulo: "🍔 Burgers Artesanais", emoji: "🍔" },
+          { chave: "doces", titulo: "🍨 Sobremesas", emoji: "🍨" },
+          { chave: "bebidas", titulo: "🥤 Bebidas", emoji: "🥤" }
+        ],
+        categoriaInicial: "salgados",
+        produtos: [
+          { id: "h1", nome: "Combo Duplo Bacon + Fritas + Lata", categoria: "combos", descricao: "Duplo smash 100g, cheddar, bacon, batata frita e refri lata.", precoUnico: 42 },
+          { id: "h2", nome: "Clássico Smash Salad", categoria: "salgados", descricao: "Pão brioche, carne 100g, queijo prato, alface, tomate e molho da casa.", tamanhos: { medio: 24, big: 32 } },
+          { id: "h3", nome: "Monstro Cheddar & Bacon", categoria: "salgados", descricao: "Hambúrguer 160g, creme de cheddar inglês e fatias de bacon.", tamanhos: { medio: 29, big: 37 } },
+          { id: "h4", nome: "Brownie com Sorvete", categoria: "doces", descricao: "Brownie quente de chocolate meio amargo com bola de creme.", precoUnico: 18 },
+          { id: "h5", nome: "Coca-Cola Lata 350ml", categoria: "bebidas", descricao: "Lata trincando de gelada.", precoUnico: 6 }
+        ],
+        adicionais: [
+          { id: "ha1", nome: "Hambúrguer Extra 100g", tipo: "salgado", preco: 8 },
+          { id: "ha2", nome: "Bacon em Tiras", tipo: "salgado", preco: 5 },
+          { id: "ha3", nome: "Cheddar Extra", tipo: "salgado", preco: 4 },
+          { id: "ha4", nome: "Calda de Chocolate", tipo: "doce", preco: 3 }
+        ]
+      },
+      pizzaria: {
+        nome: "Fornaria Bella Pizza",
+        emoji: "🍕",
+        primary: "#b91c1c",
+        headerBg: "linear-gradient(145deg, #14532d 0%, #166534 50%, #7f1d1d 100%)",
+        badge: "🇮🇹 Demonstração • Pizzaria",
+        slogan: "Massa de longa fermentação assada no forno a lenha!",
+        categorias: [
+          { chave: "combos", titulo: "🎉 Promoções", emoji: "🎉" },
+          { chave: "salgados", titulo: "🍕 Pizzas Salgadas", emoji: "🍕" },
+          { chave: "doces", titulo: "🍫 Pizzas Doces", emoji: "🍫" },
+          { chave: "bebidas", titulo: "🥤 Bebidas", emoji: "🥤" }
+        ],
+        categoriaInicial: "salgados",
+        produtos: [
+          { id: "pz1", nome: "Combo Pizza Grande + Borda + Refri 2L", categoria: "combos", descricao: "Qualquer sabor tradicional + borda de catupiry + refri 2L.", precoUnico: 74 },
+          { id: "pz2", nome: "Calabresa Acebolada", categoria: "salgados", descricao: "Molho de tomate pelati, mussarela, calabresa fatiada e cebola roxa.", tamanhos: { pequeno: 38, medio: 54, big: 68 } },
+          { id: "pz3", nome: "Quatro Queijos Nobres", categoria: "salgados", descricao: "Mussarela, provolone, gorgonzola e catupiry original.", tamanhos: { pequeno: 42, medio: 59, big: 74 } },
+          { id: "pz4", nome: "Chocolate com Morango", categoria: "doces", descricao: "Chocolate ao leite derretido com morangos selecionados.", tamanhos: { pequeno: 36, medio: 49, big: 62 } },
+          { id: "pz5", nome: "Guaraná 2 Litros", categoria: "bebidas", descricao: "Garrafa 2L gelada.", precoUnico: 12 }
+        ],
+        adicionais: [
+          { id: "pza1", nome: "Borda Recheada Catupiry", tipo: "salgado", preco: 10 },
+          { id: "pza2", nome: "Borda Recheada Cheddar", tipo: "salgado", preco: 10 },
+          { id: "pza3", nome: "Bacon Extra", tipo: "salgado", preco: 7 },
+          { id: "pza4", nome: "Borda de Chocolate", tipo: "doce", preco: 12 }
+        ]
+      },
+      acai: {
+        nome: "Açaí Tropical Roxinho",
+        emoji: "🍨",
+        primary: "#7e22ce",
+        headerBg: "linear-gradient(145deg, #2e1065 0%, #581c87 60%, #3b0764 100%)",
+        badge: "💜 Demonstração • Açaiteria",
+        slogan: "Açaí cremoso batido na hora com os melhores acompanhamentos!",
+        categorias: [
+          { chave: "combos", titulo: "🔥 Copos Prontos", emoji: "🔥" },
+          { chave: "salgados", titulo: "🍨 Monte seu Açaí", emoji: "🍨" },
+          { chave: "doces", titulo: "🍧 Cremes & Sorvetes", emoji: "🍧" },
+          { chave: "bebidas", titulo: "🥤 Sucos & Águas", emoji: "🥤" }
+        ],
+        categoriaInicial: "salgados",
+        produtos: [
+          { id: "ac1", nome: "Copo Turbo Ninho & Nutella 500ml", categoria: "combos", descricao: "Açaí puro, camadas de leite Ninho, Nutella e morango.", precoUnico: 26 },
+          { id: "ac2", nome: "Açaí Tradicional (Escolha o Tamanho)", categoria: "salgados", descricao: "Açaí cremoso de primeira qualidade. Adicione seus toppings!", tamanhos: { pequeno: 14, medio: 19, big: 25 } },
+          { id: "ac3", nome: "Creme de Cupuaçu com Açaí", categoria: "doces", descricao: "Meio a meio super cremoso.", tamanhos: { pequeno: 16, medio: 21, big: 27 } },
+          { id: "ac4", nome: "Água Mineral 500ml", categoria: "bebidas", descricao: "Sem gás, gelada.", precoUnico: 4 }
+        ],
+        adicionais: [
+          { id: "aca1", nome: "Leite Ninho", tipo: "salgado", preco: 3 },
+          { id: "aca2", nome: "Creme de Nutella", tipo: "salgado", preco: 5 },
+          { id: "aca3", nome: "Morango Fresco", tipo: "salgado", preco: 4 },
+          { id: "aca4", nome: "Paçoca Triturada", tipo: "salgado", preco: 2.5 }
+        ]
+      }
+    };
+
+    let nichoAtual = NICHOS.pastelaria;
+    let categoriaAtiva = nichoAtual.categoriaInicial;
+    let pedidoItens = [];
+    let freteSimulado = { calculado: true, disponivel: true, taxa: 7.00, distanciaKm: 3.2 };
+
+    let estadoModal = {
+      aberto: false,
+      produto: null,
+      tamanhoEscolhido: null,
+      qtd: 1,
+      adicionaisQtd: {},
+      bebidasQtd: {},
+      obsItem: ""
+    };
+
+    function formatarMoeda(v) {
+      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function criarIconePadrao(emoji) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" fill="#fef3c7"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="62">${emoji}</text>
+        </svg>`
+      );
+    }
+
+    function configurarLinksComerciais() {
+      const textoPadrao = `Olá! Vi a vitrine de demonstração do *${VENDEDOR.nomeMarca}* e quero saber como funciona para colocar na minha loja.`;
+      const url = `https://wa.me/${VENDEDOR.whatsapp}?text=${encodeURIComponent(textoPadrao)}`;
+      const heroBtn = document.getElementById("cta-whats-hero");
+      if (heroBtn) heroBtn.href = url;
+    }
+
+    function abrirWhatsComercial(planoEscolhido) {
+      const msg = `Olá! Testei a vitrine interativa do *${VENDEDOR.nomeMarca}* (modelo ${nichoAtual.nome}) e tenho interesse no *${planoEscolhido}*. Como fazemos para ativar?`;
+      window.open(`https://wa.me/${VENDEDOR.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function trocarNichoDemo(chaveNicho, btnEl) {
+      nichoAtual = NICHOS[chaveNicho] || NICHOS.pastelaria;
+      categoriaAtiva = nichoAtual.categoriaInicial;
+      pedidoItens = [];
+
+      document.querySelectorAll(".nicho-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.documentElement.style.setProperty("--primary", nichoAtual.primary);
+      document.documentElement.style.setProperty("--header-bg", nichoAtual.headerBg);
+
+      document.getElementById("loja-badge").textContent = nichoAtual.badge;
+      document.getElementById("loja-logo-emoji").textContent = nichoAtual.emoji;
+      document.getElementById("loja-nome").textContent = nichoAtual.nome;
+      document.getElementById("loja-slogan").textContent = nichoAtual.slogan;
+
+      renderizarAbas();
+      renderizarMenu();
+    }
+
+    function trocarAba(chave) {
+      categoriaAtiva = chave;
+      renderizarAbas();
+      renderizarMenu();
+    }
+
+    function renderizarAbas() {
+      const totalItens = pedidoItens.reduce((acc, item) => acc + Number(item.qtd || 1), 0);
+      const botoes = nichoAtual.categorias.map(cat => `
+        <button type="button" class="tab-btn ${cat.chave === categoriaAtiva ? "active" : ""}" onclick="trocarAba('${cat.chave}')">
+          ${cat.titulo}
+        </button>
+      `).join("");
+      document.getElementById("tabs-bar").innerHTML = botoes + `
+        <button type="button" class="tab-btn ${categoriaAtiva === "pedido" ? "active" : ""}" onclick="trocarAba('pedido')">
+          🛒 Carrinho <span class="tab-cart-count">${totalItens}</span>
+        </button>
+      `;
+    }
+
+    function formatarPrecoResumo(p) {
+      if (p.precoUnico !== undefined) return formatarMoeda(p.precoUnico);
+      const t = p.tamanhos || {};
+      const partes = [];
+      if (t.pequeno !== undefined) partes.push(`Peq: ${formatarMoeda(t.pequeno)}`);
+      if (t.medio !== undefined) partes.push(`Médio: ${formatarMoeda(t.medio)}`);
+      if (t.big !== undefined) partes.push(`Grande: ${formatarMoeda(t.big)}`);
+      return partes.join(" • ");
+    }
+
+    function obterOpcoesTamanho(p) {
+      if (p.precoUnico !== undefined) {
+        return [{ chave: "unico", rotulo: "Padrão", preco: Number(p.precoUnico) }];
+      }
+      const t = p.tamanhos || {};
+      const lista = [];
+      if (t.pequeno !== undefined) lista.push({ chave: "pequeno", rotulo: "Pequeno", preco: Number(t.pequeno) });
+      if (t.medio !== undefined) lista.push({ chave: "medio", rotulo: "Médio", preco: Number(t.medio) });
+      if (t.big !== undefined) lista.push({ chave: "big", rotulo: "Grande", preco: Number(t.big) });
+      return lista;
+    }
+
+    function abrirModalItem(produtoId) {
+      const p = nichoAtual.produtos.find(item => item.id === produtoId);
+      if (!p) return;
+      const catInfo = nichoAtual.categorias.find(c => c.chave === p.categoria) || nichoAtual.categorias[0];
+      const tamOpcoes = obterOpcoesTamanho(p);
+
+      estadoModal = {
+        aberto: true,
+        produto: p,
+        tamanhoEscolhido: tamOpcoes.length === 1 ? tamOpcoes[0].chave : tamOpcoes[0]?.chave || null,
+        qtd: 1,
+        adicionaisQtd: {},
+        bebidasQtd: {},
+        obsItem: ""
+      };
+
+      document.getElementById("modal-hero-img").src = criarIconePadrao(catInfo.emoji);
+      document.getElementById("modal-titulo").textContent = p.nome;
+      document.getElementById("modal-desc").textContent = p.descricao || "";
+      document.getElementById("modal-preco-base").textContent = formatarPrecoResumo(p);
+      document.getElementById("modal-qtd-val").textContent = "1";
+
+      renderizarCorpoModal();
+      atualizarRodapeModal();
+      document.getElementById("modal-item").classList.add("aberto");
+    }
+
+    function fecharModalItem() {
+      estadoModal.aberto = false;
+      document.getElementById("modal-item").classList.remove("aberto");
+    }
+
+    function selecionarTamanhoModal(chave) {
+      estadoModal.tamanhoEscolhido = chave;
+      renderizarCorpoModal();
+      atualizarRodapeModal();
+    }
+
+    function alterarQtdModal(delta) {
+      estadoModal.qtd = Math.max(1, estadoModal.qtd + delta);
+      document.getElementById("modal-qtd-val").textContent = String(estadoModal.qtd);
+      atualizarRodapeModal();
+    }
+
+    function alterarAdicionalModal(adicId, delta) {
+      const atual = estadoModal.adicionaisQtd[adicId] || 0;
+      const novo = Math.max(0, Math.min(3, atual + delta));
+      if (novo === 0) delete estadoModal.adicionaisQtd[adicId];
+      else estadoModal.adicionaisQtd[adicId] = novo;
+      renderizarCorpoModal();
+      atualizarRodapeModal();
+    }
+
+    function renderizarCorpoModal() {
+      const p = estadoModal.produto;
+      if (!p) return;
+      const corpo = document.getElementById("modal-corpo");
+      const tamOpcoes = obterOpcoesTamanho(p);
+      const catInfo = nichoAtual.categorias.find(c => c.chave === p.categoria) || nichoAtual.categorias[0];
+
+      let html = `
+        <div class="grupo-secao">
+          <div class="grupo-cab">
+            <div><strong>Tamanho / Opção</strong><small>Escolha 1 opção</small></div>
+            <div class="grupo-badges">
+              <span class="badge-contador completo">1 / 1</span>
+              <span class="badge-obrigatorio">OBRIGATÓRIO</span>
+            </div>
+          </div>
+          ${tamOpcoes.map(op => {
+            const marcado = estadoModal.tamanhoEscolhido === op.chave;
+            return `
+              <div class="linha-escolha">
+                <div class="esq-escolha" onclick="selecionarTamanhoModal('${op.chave}')">
+                  <img class="thumb-escolha" src="${criarIconePadrao(catInfo.emoji)}" alt="${op.rotulo}">
+                  <div class="texto-escolha">
+                    <strong>${op.rotulo}</strong>
+                    <span>${formatarMoeda(op.preco)}</span>
+                  </div>
+                </div>
+                <button type="button" class="radio-circulo ${marcado ? "marcado" : ""}" onclick="selecionarTamanhoModal('${op.chave}')"></button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      if (p.categoria !== "bebidas" && nichoAtual.adicionais.length > 0) {
+        html += `
+          <div class="grupo-secao">
+            <div class="grupo-cab">
+              <div><strong>Adicionais e Extras</strong><small>Turbine seu pedido</small></div>
+            </div>
+            ${nichoAtual.adicionais.map(a => {
+              const q = estadoModal.adicionaisQtd[a.id] || 0;
+              return `
+                <div class="linha-escolha">
+                  <div class="esq-escolha">
+                    <img class="thumb-escolha" src="${criarIconePadrao("✨")}" alt="${a.nome}">
+                    <div class="texto-escolha">
+                      <strong>${a.nome}</strong>
+                      <span>+ ${formatarMoeda(a.preco)}</span>
+                    </div>
+                  </div>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" onclick="alterarAdicionalModal('${a.id}', -1)">-</button>
+                    <span class="qty-val">${q}</span>
+                    <button type="button" class="qty-btn" onclick="alterarAdicionalModal('${a.id}', 1)">+</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="obs-item-box">
+          <div class="obs-item-topo"><label>Alguma observação?</label></div>
+          <textarea class="obs-item-input" placeholder="Ex: sem cebola, bem passado..." oninput="estadoModal.obsItem = this.value">${estadoModal.obsItem}</textarea>
+        </div>
+      `;
+      corpo.innerHTML = html;
+    }
+
+    function calcularTotalModal() {
+      const p = estadoModal.produto;
+      if (!p) return { valido: false, total: 0, precoBase: 0, rotuloTam: "" };
+      const tamOpcoes = obterOpcoesTamanho(p);
+      const escolhido = tamOpcoes.find(t => t.chave === estadoModal.tamanhoEscolhido) || tamOpcoes[0];
+
+      let extras = 0;
+      Object.entries(estadoModal.adicionaisQtd).forEach(([id, q]) => {
+        const ad = nichoAtual.adicionais.find(x => x.id === id);
+        if (ad && q > 0) extras += Number(ad.preco) * q;
+      });
+
+      const unitario = Number(escolhido.preco) + extras;
+      return {
+        valido: true,
+        precoBase: Number(escolhido.preco),
+        rotuloTam: escolhido.rotulo,
+        total: Number((unitario * estadoModal.qtd).toFixed(2))
+      };
+    }
+
+    function atualizarRodapeModal() {
+      const calc = calcularTotalModal();
+      document.getElementById("modal-total-btn").textContent = formatarMoeda(calc.total);
+    }
+
+    function confirmarModalItem() {
+      const calc = calcularTotalModal();
+      const p = estadoModal.produto;
+      const adicsDetalhados = [];
+      let somaExtras = 0;
+
+      Object.entries(estadoModal.adicionaisQtd).forEach(([id, qAdic]) => {
+        const ad = nichoAtual.adicionais.find(x => x.id === id);
+        if (ad && qAdic > 0) {
+          const qtdTotal = qAdic * estadoModal.qtd;
+          const valTotal = Number((ad.preco * qtdTotal).toFixed(2));
+          somaExtras += valTotal;
+          adicsDetalhados.push({ nome: ad.nome, qtd: qtdTotal, total: valTotal });
+        }
+      });
+
+      const baseTotal = Number((calc.precoBase * estadoModal.qtd).toFixed(2));
+      pedidoItens.push({
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: p.id,
+        nome: p.nome,
+        tamanho: calc.rotuloTam.toUpperCase(),
+        qtd: estadoModal.qtd,
+        precoItem: baseTotal,
+        obsItem: estadoModal.obsItem.trim(),
+        adicionais: adicsDetalhados,
+        total: Number((baseTotal + somaExtras).toFixed(2))
+      });
+
+      fecharModalItem();
+      renderizarMenu();
+    }
+
+    function removerBlocoPedido(uid) {
+      pedidoItens = pedidoItens.filter(item => item.uid !== uid);
+      renderizarMenu();
+    }
+
+    function limparCarrinhoCompleto() {
+      pedidoItens = [];
+      renderizarMenu();
+    }
+
+    function renderizarCarrinho() {
+      const container = document.getElementById("carrinho-container");
+      if (!pedidoItens.length) {
+        container.innerHTML = "";
+        renderizarAbas();
+        return;
+      }
+
+      const blocos = pedidoItens.map((item, idx) => {
+        const tamTxt = item.tamanho && item.tamanho !== "PADRÃO" ? ` (${item.tamanho})` : "";
+        const adicsHtml = item.adicionais.map(ad => `<div><span>+ ${ad.qtd}x ${ad.nome}</span><span>${formatarMoeda(ad.total)}</span></div>`).join("");
+        const obsHtml = item.obsItem ? `<div><span>Obs: ${item.obsItem}</span><span></span></div>` : "";
+        return `
+          <div class="pedido-bloco">
+            <div class="pedido-bloco-topo">
+              <span>${idx + 1}. ${item.qtd}x ${item.nome}${tamTxt} — ${formatarMoeda(item.precoItem)}</span>
+              <button type="button" class="btn-remover-bloco" onclick="removerBlocoPedido('${item.uid}')">Remover</button>
+            </div>
+            ${(adicsHtml || obsHtml) ? `<div class="pedido-detalhes">${adicsHtml}${obsHtml}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="carrinho-box">
+          <div class="section-title" style="margin-top: 0;">
+            <span>🛒 Itens Adicionados na Simulação</span>
+            <span class="section-count">${pedidoItens.length} ${pedidoItens.length === 1 ? "item" : "itens"}</span>
+          </div>
+          ${blocos}
+        </div>
+      `;
+      renderizarAbas();
+    }
+
+    function renderizarMenu() {
+      const container = document.getElementById("menu-container");
+      const carrinho = document.getElementById("carrinho-container");
+      const checkout = document.getElementById("checkout-panel");
+      const modoPedido = categoriaAtiva === "pedido";
+
+      container.style.display = modoPedido ? "none" : "";
+      carrinho.style.display = "block";
+      checkout.style.display = "block";
+
+      if (!modoPedido) {
+        const cat = nichoAtual.categorias.find(c => c.chave === categoriaAtiva) || nichoAtual.categorias[0];
+        const itensCat = nichoAtual.produtos.filter(p => p.categoria === cat.chave);
+
+        container.innerHTML = `
+          <div class="section-title">
+            <span>${cat.titulo}</span>
+            <span class="section-count">${itensCat.length} opções</span>
+          </div>
+          ${itensCat.map(p => {
+            const qtdNoCarrinho = pedidoItens.filter(i => i.id === p.id).reduce((s, i) => s + i.qtd, 0);
+            return `
+              <div class="item-card" onclick="abrirModalItem('${p.id}')">
+                <img class="item-thumb" src="${criarIconePadrao(cat.emoji)}" alt="${p.nome}">
+                <div class="item-info">
+                  <h3>${p.nome}</h3>
+                  <p>${p.descricao}</p>
+                  <div class="price-line">${formatarPrecoResumo(p)}</div>
+                </div>
+                ${qtdNoCarrinho > 0 ? `<span class="card-badge-qtd">${qtdNoCarrinho}x</span>` : ""}
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      renderizarCarrinho();
+      atualizarTotal();
+    }
+
+    function invalidarFreteAoEditarEndereco() {
+      const end = document.getElementById("cliente-endereco").value.trim();
+      if (!end) {
+        freteSimulado.calculado = false;
+        document.getElementById("frete-resultado").textContent = "";
+      }
+      atualizarTotal();
+    }
+
+    function calcularEntregaAutomatica() {
+      const end = document.getElementById("cliente-endereco").value.trim();
+      const statusEl = document.getElementById("frete-resultado");
+      if (!end) {
+        statusEl.textContent = "Digite um endereço para simular o cálculo por KM.";
+        return;
+      }
+      // Simulação realista baseada no tamanho do endereço digitado
+      const kmSimulado = Number(((end.length % 6) + 1.8).toFixed(1));
+      const taxaSimulada = Number((kmSimulado * 2.2).toFixed(2));
+      freteSimulado = { calculado: true, disponivel: true, taxa: taxaSimulada, distanciaKm: kmSimulado };
+      statusEl.textContent = `Distância simulada: ${kmSimulado.toFixed(1).replace(".", ",")} km • Taxa de entrega: ${formatarMoeda(taxaSimulada)}`;
+      atualizarTotal();
+    }
+
+    function aoMudarTipoEntrega() {
+      const ehEntrega = document.getElementById("tipo-entrega").value.includes("Entrega");
+      document.getElementById("box-endereco").style.display = ehEntrega ? "block" : "none";
+      atualizarTotal();
+    }
+
+    function atualizarTotal() {
+      const subtotal = pedidoItens.reduce((acc, i) => acc + Number(i.total || 0), 0);
+      const totalItens = pedidoItens.reduce((acc, i) => acc + Number(i.qtd || 1), 0);
+      const ehEntrega = document.getElementById("tipo-entrega").value.includes("Entrega");
+      const taxa = ehEntrega && freteSimulado.calculado ? freteSimulado.taxa : 0;
+      const totalGeral = subtotal + taxa;
+
+      document.getElementById("total-valor").textContent = formatarMoeda(totalGeral);
+      const btnEnviar = document.getElementById("btn-enviar");
+      const btnLimpar = document.getElementById("btn-limpar-pedido");
+      const resumoEl = document.getElementById("resumo-frete-bar");
+
+      if (totalItens === 0) {
+        btnEnviar.style.display = "none";
+        btnLimpar.style.display = "none";
+        resumoEl.textContent = "Clique em qualquer item acima para testar";
+      } else {
+        btnEnviar.style.display = "inline-flex";
+        btnEnviar.disabled = false;
+        btnLimpar.style.display = "inline-flex";
+        resumoEl.textContent = ehEntrega
+          ? `Subtotal ${formatarMoeda(subtotal)} + Frete ${formatarMoeda(taxa)} (${freteSimulado.distanciaKm} km)`
+          : `Subtotal ${formatarMoeda(subtotal)} • Retirada no balcão`;
+      }
+    }
+
+    function testarEnvioWhatsApp() {
+      const nome = document.getElementById("cliente-nome").value.trim() || "Cliente Teste";
+      const tipo = document.getElementById("tipo-entrega").value;
+      const endereco = document.getElementById("cliente-endereco").value.trim();
+      const pagamento = document.getElementById("forma-pagamento").value;
+      const ehEntrega = tipo.includes("Entrega");
+      const subtotal = pedidoItens.reduce((acc, i) => acc + Number(i.total || 0), 0);
+      const taxa = ehEntrega ? freteSimulado.taxa : 0;
+
+      let msg = `🚀 *TESTE DO CARDÁPIO DIGITAL (${nichoAtual.nome.toUpperCase()})*\n`;
+      msg += `Olá! Testei a vitrine e veja como o pedido chega organizado para o lojista:\n\n`;
+      pedidoItens.forEach((item, idx) => {
+        msg += `*${idx + 1}. ${item.qtd}x ${item.nome} (${item.tamanho}) - ${formatarMoeda(item.precoItem)}*\n`;
+        item.adicionais.forEach(ad => {
+          msg += `   + ${ad.qtd}x ${ad.nome} - ${formatarMoeda(ad.total)}\n`;
+        });
+      });
+      msg += `\n*Subtotal:* ${formatarMoeda(subtotal)}\n`;
+      msg += `*Entrega:* ${ehEntrega ? `${formatarMoeda(taxa)} (${freteSimulado.distanciaKm} km)` : "Retirada"}\n`;
+      msg += `*Total:* ${formatarMoeda(subtotal + taxa)}\n`;
+      msg += `*Cliente:* ${nome} | *Pgto:* ${pagamento}\n`;
+      if (ehEntrega) msg += `*Endereço:* ${endereco}\n`;
+      msg += `\n💬 _Quero saber mais para implantar na minha loja!_`;
+
+      window.open(`https://wa.me/${VENDEDOR.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    configurarLinksComerciais();
+    renderizarAbas();
+    renderizarMenu();
+  </script>
+</body>
+</html>
